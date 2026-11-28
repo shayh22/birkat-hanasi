@@ -12,6 +12,7 @@
 | `build.py` | בונה מכל ליד את הנושא ואת גוף המייל, ומפיק את `emails.json`, `emails.csv` ו-`outreach.html` |
 | `page_template.html` | התבנית של דף הסקירה |
 | `send.py` | שולח מיילים לפי מזהה, דרך Cloudflare Email Sending |
+| `responses.jsonl` | מי השיב ומה הסטטוס (פגישה, הצעה, הסר). מי שביקש הסרה לא מקבל עוד מייל |
 | `sent.jsonl` | יומן השליחה. כל מייל שנשלח נרשם כאן, ו-`send.py` מדלג על מזהה שכבר מופיע בו |
 
 ```

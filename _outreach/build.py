@@ -19,12 +19,19 @@ PROOF = {
     "default": "לדוגמה, בניתי את ליד פל, מערכת לרשת של סוחרים וחנויות סלולר: כל הלידים, העסקאות וההתחשבנות במקום אחד, בלי אקסלים ובלי לרדוף אחרי הודעות.",
 }
 
+GENERIC = ("העסק", "המרפאה", "הקליניקה", "החנות", "המרכז", "המועדון", "הדוג'ו", "בית הספר")
+
 def pre(letter, word):
-    """Hebrew prefix letter; add a hyphen before a Latin-script name (ב-MY ROOM)."""
-    return letter + ("-" if word[:1].isascii() else "") + word
+    """Hebrew prefix letter. Adds a hyphen before a Latin-script name (ב-MY ROOM)
+    and absorbs the definite article after ב/ל (ל + המרכז = למרכז)."""
+    if word[:1].isascii():
+        return letter + "-" + word
+    if letter in "בל" and word in GENERIC and word.startswith("ה"):
+        return letter + word[1:]
+    return letter + word
 
 def subject(l):
-    return f"פרסומת | שאלה קצרה על {l['topic']} {pre('ב', l['fit'])}" if l["fit"] not in ("העסק", "המרפאה", "הקליניקה", "החנות", "המרכז", "המועדון", "הדוג'ו", "בית הספר") \
+    return f"פרסומת | שאלה קצרה על {l['topic']} {pre('ב', l['fit'])}" if l["fit"] not in GENERIC \
         else f"פרסומת | שאלה קצרה על {l['topic']}"
 
 def body(l):
