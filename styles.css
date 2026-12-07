@@ -1265,3 +1265,140 @@ a:hover { color: var(--accent-hover); }
     background: var(--bg-card);
 }
 .bo-shot figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--text-muted); }
+
+/* ==== 2026-12: languages ==========================================
+   The site exists in Hebrew (root) and in English, French and Russian
+   (/en/, /fr/, /ru/). Everything above is written for right-to-left; most of
+   it uses logical properties and flips by itself. The few physical values
+   (which side a block slides in from, where a rule starts drawing, the
+   accessibility button's corner) are mirrored below for dir="ltr" only, so
+   the Hebrew page is untouched. */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---- language menu ------------------------------------------------ */
+
+.lang-switch { position: relative; }
+.lang-switch summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+.lang-switch summary::-webkit-details-marker { display: none; }
+.lang-switch summary svg { width: 1.1rem; height: 1.1rem; color: var(--accent); flex: 0 0 auto; }
+.lang-switch summary:hover,
+.lang-switch[open] summary { border-color: var(--accent); color: var(--accent); }
+.lang-current { letter-spacing: 0.04em; }
+.lang-menu {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    inset-inline-start: 0;
+    z-index: 95;
+    min-width: 9.5rem;
+    margin: 0;
+    padding: 0.35rem;
+    list-style: none;
+    background: var(--bg-card);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+}
+.lang-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.8rem;
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    font-weight: 600;
+    text-decoration: none;
+}
+.lang-menu a:hover { background: var(--accent-light); color: var(--accent); }
+/* when the menu is the last thing in the row (the accessibility page), it
+   opens inwards instead of off the edge of the screen */
+.lang-switch:last-child .lang-menu { inset-inline-start: auto; inset-inline-end: 0; }
+.lang-menu a[aria-current] { color: var(--accent); font-weight: 800; }
+.lang-menu a[aria-current]::after { content: '✓'; margin-inline-start: auto; padding-inline-start: 0.75rem; }
+.a11y-contrast .lang-switch summary { border-width: 2px; border-color: currentColor; }
+
+/* ---- left-to-right mirror ---------------------------------------- */
+
+/* motion: blocks slide in from the reading start, the art from the end.
+   :where() keeps these at the same weight as the rules they mirror, so .in
+   still wins and the blocks land. */
+.motion-ready:where([dir="ltr"]) :where(.section-head) { transform: translateX(-1.75rem); }
+.motion-ready:where([dir="ltr"]) .project .project-body { transform: translateX(-1.75rem); }
+.motion-ready:where([dir="ltr"]) .project .project-art { transform: translateX(1.75rem) rotate(2deg); }
+[dir="ltr"] .project-art:hover { transform: translateY(-0.5rem) rotate(1.5deg) scale(1.03); }
+
+/* rules draw themselves from the start edge */
+[dir="ltr"] .step::before,
+[dir="ltr"] .site-nav .nav-link::after { transform-origin: left; }
+
+/* arrows point forward, which is right in these languages */
+[dir="ltr"] .project-link:hover .arrow { transform: translateX(0.35rem); }
+
+/* the accessibility button and drawer keep to the end corner */
+[dir="ltr"] .a11y-toggle { left: auto; right: 1.25rem; }
+@media (max-width: 35rem) {
+    [dir="ltr"] .a11y-toggle { left: auto; right: 1rem; }
+}
+[dir="ltr"] .a11y-panel {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: 1px solid var(--line);
+    transform: translateX(100%);
+}
+[dir="ltr"] .a11y-panel.open { transform: translateX(0); }
+
+/* ---- fonts for Russian ---------------------------------------------
+   Frank Ruhl Libre and Assistant have Hebrew and Latin but no Cyrillic, so
+   the Russian pages take a serif and a sans that do, close in feel. */
+:lang(ru) body { font-family: 'Source Sans 3', Arial, system-ui, sans-serif; }
+:lang(ru) :is(h1, h2, h3, .brand-name, .strip ul, .project-num, .step-num, .card-title, .mid-cta p) {
+    font-family: 'PT Serif', Georgia, serif;
+}
+:lang(ru) .faq-item h3 { font-family: inherit; }
+:lang(ru) .a11y-head h2 { font-family: 'PT Serif', Georgia, serif; }
+
+/* translated pages say which version of a legal text is the binding one */
+.page-note {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1rem;
+    background: var(--accent-light);
+    border-inline-start: 3px solid var(--accent-display);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+}
+
+/* "Birkat Hanasi" in Latin letters runs wider than the Hebrew name, so on
+   phones the left-to-right header closes its gaps to keep the logo, the
+   language menu, the phone and WhatsApp on one row */
+@media (max-width: 40rem) {
+    [dir="ltr"] .site-header .wrap { column-gap: 0.6rem; }
+    [dir="ltr"] .header-actions { gap: 0.5rem; }
+    [dir="ltr"] .brand { gap: 0.55rem; }
+    [dir="ltr"] .lang-switch summary { padding: 0 0.5rem; }
+}

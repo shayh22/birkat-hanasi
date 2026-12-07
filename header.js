@@ -15,3 +15,32 @@
         header.classList.toggle('is-stuck', !entries[0].isIntersecting);
     }, { threshold: 0 }).observe(sentinel);
 })();
+
+/* The language menu is a plain <details>, so it opens and closes without any
+   script. This only adds what a menu is expected to do on top: close on
+   Escape, on a click elsewhere, and when focus leaves it. */
+(function () {
+    var menus = document.querySelectorAll('.lang-switch');
+    if (!menus.length) return;
+    function closeAll(except) {
+        Array.prototype.forEach.call(menus, function (m) {
+            if (m !== except) m.removeAttribute('open');
+        });
+    }
+    document.addEventListener('click', function (e) {
+        closeAll(e.target.closest ? e.target.closest('.lang-switch') : null);
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        Array.prototype.forEach.call(menus, function (m) {
+            if (!m.open) return;
+            m.removeAttribute('open');
+            m.querySelector('summary').focus();
+        });
+    });
+    Array.prototype.forEach.call(menus, function (m) {
+        m.addEventListener('focusout', function (e) {
+            if (e.relatedTarget && !m.contains(e.relatedTarget)) m.removeAttribute('open');
+        });
+    });
+})();
