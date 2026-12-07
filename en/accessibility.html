@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accessibility statement — Birkat Hanasi</title>
+    <meta name="description" content="The accessibility statement of the Birkat Hanasi website: the site's accessibility level, the adjustments made, known limitations and how to reach the accessibility coordinator.">
+    <link rel="canonical" href="https://birkat-hanasi.co.il/en/accessibility.html">
+    <link rel="alternate" hreflang="he" href="https://birkat-hanasi.co.il/accessibility.html">
+    <link rel="alternate" hreflang="en" href="https://birkat-hanasi.co.il/en/accessibility.html">
+    <link rel="alternate" hreflang="fr" href="https://birkat-hanasi.co.il/fr/accessibility.html">
+    <link rel="alternate" hreflang="ru" href="https://birkat-hanasi.co.il/ru/accessibility.html">
+    <link rel="alternate" hreflang="x-default" href="https://birkat-hanasi.co.il/accessibility.html">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="he_IL">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:site_name" content="Birkat Hanasi">
+    <meta property="og:title" content="Accessibility statement — Birkat Hanasi">
+    <meta property="og:description" content="The site's accessibility level, the adjustments made, and how to reach the accessibility coordinator.">
+    <meta property="og:url" content="https://birkat-hanasi.co.il/en/accessibility.html">
+    <meta property="og:image" content="https://birkat-hanasi.co.il/og-image-en.png">
+    <meta property="og:image:secure_url" content="https://birkat-hanasi.co.il/og-image-en.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="../logo.webp" type="image/webp">
+    <link rel="icon" href="../logo.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="../logo.webp">
+    <meta name="theme-color" content="#0a1a30">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=7">
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var a = JSON.parse(localStorage.getItem('birkat.a11y') || '{}');
+                window.__a11yPrefs = a;
+                window.__a11yState = { size: a.size || 100 };
+                /* an explicit "animations are welcome here" has to survive
+                   into the drawer's state, or the next save would drop it */
+                if (a.motion === false) window.__a11yState.motion = false;
+                if (a.size && a.size !== 100) root.style.fontSize = a.size + '%';
+                var flags = { contrast: 'a11y-contrast', grayscale: 'a11y-grayscale',
+                              underline: 'a11y-underline', readable: 'a11y-readable',
+                              motion: 'a11y-no-motion' };
+                for (var k in flags) {
+                    if (a[k]) { root.classList.add(flags[k]); window.__a11yState[k] = true; }
+                }
+            } catch (e) { window.__a11yPrefs = {}; window.__a11yState = { size: 100 }; }
+        })();
+    </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="index.html">
+            <img src="../logo.webp" alt="Birkat Hanasi logo" width="46" height="46">
+            <span>
+                <span class="brand-name">Birkat Hanasi</span>
+                <span class="brand-tag">Software studio · AI for business</span>
+            </span>
+        </a>
+        <div class="header-actions">
+            <details class="lang-switch">
+                <summary title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"></circle><path d="M2.8 12h18.4M12 2.8c2.5 2.6 3.8 5.6 3.8 9.2s-1.3 6.6-3.8 9.2c-2.5-2.6-3.8-5.6-3.8-9.2S9.5 5.4 12 2.8z"></path></svg><span class="sr-only">Language: </span><span class="lang-current">EN</span></summary>
+                <ul class="lang-menu">
+                    <li><a href="../accessibility.html" hreflang="he" lang="he">עברית</a></li>
+                    <li><a href="accessibility.html" hreflang="en" lang="en" aria-current="true">English</a></li>
+                    <li><a href="../fr/accessibility.html" hreflang="fr" lang="fr">Français</a></li>
+                    <li><a href="../ru/accessibility.html" hreflang="ru" lang="ru">Русский</a></li>
+                </ul>
+            </details>
+        </div>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.html#work">Work</a>
+            <a class="nav-link" href="index.html#services">What we build</a>
+            <a class="nav-link" href="index.html#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main" class="page">
+    <div class="wrap">
+        <h1>Accessibility statement</h1>
+
+        <p class="page-note">This is a translation of the <a href="../accessibility.html" hreflang="he">Hebrew accessibility statement</a>, which is the binding version.</p>
+
+        <p>At Birkat Hanasi we build systems that people are meant to actually use, so the accessibility of this website matters to us as much as the accessibility of the products we develop for clients. We have worked to make the site usable for everyone, including people with disabilities.</p>
+
+        <h2>Accessibility level</h2>
+        <p>The site was built in line with Israeli Standard SI 5568, which is based on the WCAG 2.1 guidelines at level AA. The adjustments include:</p>
+        <ul>
+            <li>A sound semantic structure: headings in order, labelled navigation regions and a link that skips straight to the content.</li>
+            <li>Full keyboard navigation, with a clearly visible keyboard focus, and focus kept inside the accessibility menu while it is open.</li>
+            <li>Contrast ratios that meet the standard for regular and large text, in light mode and in dark mode.</li>
+            <li>Alternative text for images, with decorative illustrations hidden from screen readers.</li>
+            <li>Relative sizes only, so enlarging the text does not break the layout.</li>
+            <li>Respect for the system's reduced-motion setting, and an option to stop animations by hand.</li>
+            <li>Tap and click targets of at least 44 pixels.</li>
+        </ul>
+
+        <h2>The accessibility menu</h2>
+        <p>The accessibility menu button sits in the bottom corner of every page. From the menu you can make text larger or smaller, switch on high contrast, switch to greyscale, underline links, switch to a plain readable font and stop animations. Your choices are saved in your browser and carry over to the other pages of the site.</p>
+        <p>If your device asks for reduced motion (for example in battery-saver mode, or through an accessibility setting in the operating system), the site respects that and the animations are off from the start. In that case the accessibility menu offers an option to turn them on anyway.</p>
+
+        <h2>Known limitations</h2>
+        <ul>
+            <li>Most of the systems shown on the home page have Hebrew interfaces. Their screenshots are described in English in the alternative text.</li>
+            <li>Links from the site lead to external systems (including systems we developed for clients). Each of them has its own accessibility policy, and we do not control its content.</li>
+            <li>Some pages or components may not yet be fully accessible. We keep fixing them as we come across a problem or receive a report.</li>
+        </ul>
+
+        <h2>Contacting us about accessibility</h2>
+        <p>Have you run into an accessibility problem on the site, or do you have a suggestion? We would be glad to hear from you and fix it. Our accessibility coordinator is <strong>Shay Hirsch</strong>.</p>
+        <ul>
+            <li>Phone: <a href="tel:+972533319072">053-331-9072</a></li>
+            <li>Email: <a href="mailto:shayh22@gmail.com">shayh22@gmail.com</a></li>
+        </ul>
+        <p>We aim to answer every message within two business days.</p>
+
+        <h2>Updates to this statement</h2>
+        <p>The statement was last updated in August 2026. This translation was added in December 2026.</p>
+
+        <p><a class="back" href="index.html"><span>Back to the home page</span><span aria-hidden="true">→</span></a></p>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-brand">
+            <img src="../logo.webp" alt="" width="34" height="34">
+            <span>Birkat Hanasi (<bdi lang="he">ברכת הנשיא</bdi>) · Custom software, built with AI</span>
+        </div>
+        <nav aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="../accessibility.html" hreflang="he" lang="he">עברית</a>
+            <a href="../fr/accessibility.html" hreflang="fr" lang="fr">Français</a>
+            <a href="../ru/accessibility.html" hreflang="ru" lang="ru">Русский</a>
+            <span class="year">© 2026</span>
+        </nav>
+    </div>
+</footer>
+
+<button type="button" class="a11y-toggle" id="a11yToggle" data-a11y-open aria-expanded="false" aria-controls="a11yPanel" aria-label="Accessibility menu" title="Accessibility menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"></path></svg>
+</button>
+<div class="a11y-scrim" id="a11yScrim" hidden></div>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="true" aria-labelledby="a11yTitle">
+    <div class="a11y-head">
+        <h2 id="a11yTitle">Accessibility menu</h2>
+        <button type="button" class="a11y-close" id="a11yClose" aria-label="Close the accessibility menu">✕</button>
+    </div>
+    <div>
+        <span class="a11y-label" id="a11ySizeLabel">Text size</span>
+        <div class="a11y-size">
+            <button type="button" data-a11y="font-down" aria-label="Make text smaller">A−</button>
+            <output id="a11ySize" for="a11ySizeLabel">100%</output>
+            <button type="button" data-a11y="font-up" aria-label="Make text larger">A+</button>
+        </div>
+    </div>
+    <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false">High contrast</button>
+    <button type="button" class="a11y-opt" data-a11y="grayscale" aria-pressed="false">Greyscale</button>
+    <button type="button" class="a11y-opt" data-a11y="underline" aria-pressed="false">Underline links</button>
+    <button type="button" class="a11y-opt" data-a11y="readable" aria-pressed="false">Readable font</button>
+    <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false">Stop animations</button>
+    <div class="a11y-note" id="a11yMotionNote" hidden>
+        <p>Your device asks for reduced motion, so the animations on this site are off.</p>
+        <button type="button" class="a11y-reset" id="a11yMotionOn">Turn animations on anyway</button>
+    </div>
+    <button type="button" class="a11y-reset" data-a11y="reset">Reset accessibility settings</button>
+</div>
+
+<script src="../a11y.js?v=4" defer></script>
+<script src="../header.js?v=6" defer></script>
+</body>
+</html>
