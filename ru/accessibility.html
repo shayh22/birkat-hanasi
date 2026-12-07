@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Заявление о доступности — Birkat Hanasi</title>
+    <meta name="description" content="Заявление о доступности сайта Birkat Hanasi: уровень доступности, сделанные адаптации, известные ограничения и как связаться с координатором по доступности.">
+    <link rel="canonical" href="https://birkat-hanasi.co.il/ru/accessibility.html">
+    <link rel="alternate" hreflang="he" href="https://birkat-hanasi.co.il/accessibility.html">
+    <link rel="alternate" hreflang="en" href="https://birkat-hanasi.co.il/en/accessibility.html">
+    <link rel="alternate" hreflang="fr" href="https://birkat-hanasi.co.il/fr/accessibility.html">
+    <link rel="alternate" hreflang="ru" href="https://birkat-hanasi.co.il/ru/accessibility.html">
+    <link rel="alternate" hreflang="x-default" href="https://birkat-hanasi.co.il/accessibility.html">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:locale:alternate" content="he_IL">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:site_name" content="Birkat Hanasi">
+    <meta property="og:title" content="Заявление о доступности — Birkat Hanasi">
+    <meta property="og:description" content="Уровень доступности сайта, сделанные адаптации и как связаться с координатором по доступности.">
+    <meta property="og:url" content="https://birkat-hanasi.co.il/ru/accessibility.html">
+    <meta property="og:image" content="https://birkat-hanasi.co.il/og-image-ru.png">
+    <meta property="og:image:secure_url" content="https://birkat-hanasi.co.il/og-image-ru.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="../logo.webp" type="image/webp">
+    <link rel="icon" href="../logo.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="../logo.webp">
+    <meta name="theme-color" content="#0a1a30">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=7">
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var a = JSON.parse(localStorage.getItem('birkat.a11y') || '{}');
+                window.__a11yPrefs = a;
+                window.__a11yState = { size: a.size || 100 };
+                /* an explicit "animations are welcome here" has to survive
+                   into the drawer's state, or the next save would drop it */
+                if (a.motion === false) window.__a11yState.motion = false;
+                if (a.size && a.size !== 100) root.style.fontSize = a.size + '%';
+                var flags = { contrast: 'a11y-contrast', grayscale: 'a11y-grayscale',
+                              underline: 'a11y-underline', readable: 'a11y-readable',
+                              motion: 'a11y-no-motion' };
+                for (var k in flags) {
+                    if (a[k]) { root.classList.add(flags[k]); window.__a11yState[k] = true; }
+                }
+            } catch (e) { window.__a11yPrefs = {}; window.__a11yState = { size: 100 }; }
+        })();
+    </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к основному содержанию</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="index.html">
+            <img src="../logo.webp" alt="Логотип Birkat Hanasi" width="46" height="46">
+            <span>
+                <span class="brand-name">Birkat Hanasi</span>
+                <span class="brand-tag">Разработка ПО · ИИ для бизнеса</span>
+            </span>
+        </a>
+        <div class="header-actions">
+            <details class="lang-switch">
+                <summary title="Язык · Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"></circle><path d="M2.8 12h18.4M12 2.8c2.5 2.6 3.8 5.6 3.8 9.2s-1.3 6.6-3.8 9.2c-2.5-2.6-3.8-5.6-3.8-9.2S9.5 5.4 12 2.8z"></path></svg><span class="sr-only">Язык: </span><span class="lang-current">RU</span></summary>
+                <ul class="lang-menu">
+                    <li><a href="../accessibility.html" hreflang="he" lang="he">עברית</a></li>
+                    <li><a href="../en/accessibility.html" hreflang="en" lang="en">English</a></li>
+                    <li><a href="../fr/accessibility.html" hreflang="fr" lang="fr">Français</a></li>
+                    <li><a href="accessibility.html" hreflang="ru" lang="ru" aria-current="true">Русский</a></li>
+                </ul>
+            </details>
+        </div>
+        <nav class="site-nav" aria-label="Основное меню">
+            <a class="nav-link" href="index.html#work">Работы</a>
+            <a class="nav-link" href="index.html#services">Что мы создаём</a>
+            <a class="nav-link" href="index.html#contact">Контакты</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main" class="page">
+    <div class="wrap">
+        <h1>Заявление о доступности</h1>
+
+        <p class="page-note">Это перевод <a href="../accessibility.html" hreflang="he">заявления о доступности на иврите</a>; юридически действует версия на иврите.</p>
+
+        <p>В Birkat Hanasi мы создаём системы, которыми люди должны пользоваться каждый день, поэтому доступность этого сайта важна для нас не меньше, чем доступность продуктов, которые мы разрабатываем для клиентов. Мы постарались, чтобы сайтом было удобно пользоваться всем, в том числе людям с инвалидностью.</p>
+
+        <h2>Уровень доступности</h2>
+        <p>Сайт сделан в соответствии с израильским стандартом SI 5568, основанным на рекомендациях WCAG 2.1 уровня AA. Среди сделанных адаптаций:</p>
+        <ul>
+            <li>Правильная семантическая структура: заголовки по иерархии, размеченные области навигации и ссылка для перехода сразу к содержанию.</li>
+            <li>Полная навигация с клавиатуры: хорошо заметный фокус, а пока меню доступности открыто, фокус остаётся внутри него.</li>
+            <li>Контрастность, соответствующая стандарту для обычного и крупного текста, в светлом и тёмном режимах.</li>
+            <li>Альтернативный текст для изображений; декоративные иллюстрации скрыты от экранных дикторов.</li>
+            <li>Только относительные размеры, поэтому увеличение текста не ломает вёрстку.</li>
+            <li>Учёт системной настройки уменьшения движения и возможность остановить анимацию вручную.</li>
+            <li>Области нажатия не меньше 44 пикселей.</li>
+        </ul>
+
+        <h2>Меню доступности</h2>
+        <p>Кнопка меню доступности находится в нижнем углу каждой страницы. В меню можно увеличить или уменьшить текст, включить высокую контрастность, перейти в оттенки серого, подчеркнуть ссылки, переключиться на простой шрифт и остановить анимацию. Выбранные настройки сохраняются в браузере и действуют на остальных страницах сайта.</p>
+        <p>Если ваше устройство просит уменьшить движение (например, в режиме энергосбережения или через настройку доступности в операционной системе), сайт это учитывает, и анимация с самого начала выключена. В таком случае в меню доступности появится возможность всё же её включить.</p>
+
+        <h2>Известные ограничения</h2>
+        <ul>
+            <li>У большинства систем, показанных на главной странице, интерфейс на иврите. Их скриншоты описаны по-русски в альтернативном тексте.</li>
+            <li>Ссылки с сайта ведут на внешние системы (в том числе на системы, которые мы разработали для клиентов). У каждой из них своя политика доступности, и мы не управляем их содержанием.</li>
+            <li>Возможно, некоторые страницы или элементы ещё не полностью доступны. Мы продолжаем исправлять ошибки, как только находим их или получаем сообщение.</li>
+        </ul>
+
+        <h2>Обращения по вопросам доступности</h2>
+        <p>Столкнулись с проблемой доступности на сайте или хотите что-то предложить? Будем рады узнать и исправить. Наш координатор по доступности — <strong>Шай Хирш</strong>.</p>
+        <ul>
+            <li>Телефон: <a href="tel:+972533319072">053-331-9072</a></li>
+            <li>Почта: <a href="mailto:shayh22@gmail.com">shayh22@gmail.com</a></li>
+        </ul>
+        <p>Мы стараемся отвечать на каждое обращение в течение двух рабочих дней.</p>
+
+        <h2>Обновление заявления</h2>
+        <p>Заявление последний раз обновлялось в августе 2026 года. Этот перевод добавлен в декабре 2026 года.</p>
+
+        <p><a class="back" href="index.html"><span>Вернуться на главную</span><span aria-hidden="true">→</span></a></p>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-brand">
+            <img src="../logo.webp" alt="" width="34" height="34">
+            <span>Birkat Hanasi (<bdi lang="he">ברכת הנשיא</bdi>) · Программы на заказ с ИИ</span>
+        </div>
+        <nav aria-label="Нижнее меню">
+            <a href="index.html">Главная</a>
+            <a href="index.html#contact">Контакты</a>
+            <a href="../accessibility.html" hreflang="he" lang="he">עברית</a>
+            <a href="../en/accessibility.html" hreflang="en" lang="en">English</a>
+            <a href="../fr/accessibility.html" hreflang="fr" lang="fr">Français</a>
+            <span class="year">© 2026</span>
+        </nav>
+    </div>
+</footer>
+
+<button type="button" class="a11y-toggle" id="a11yToggle" data-a11y-open aria-expanded="false" aria-controls="a11yPanel" aria-label="Меню доступности" title="Меню доступности">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"></path></svg>
+</button>
+<div class="a11y-scrim" id="a11yScrim" hidden></div>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="true" aria-labelledby="a11yTitle">
+    <div class="a11y-head">
+        <h2 id="a11yTitle">Меню доступности</h2>
+        <button type="button" class="a11y-close" id="a11yClose" aria-label="Закрыть меню доступности">✕</button>
+    </div>
+    <div>
+        <span class="a11y-label" id="a11ySizeLabel">Размер текста</span>
+        <div class="a11y-size">
+            <button type="button" data-a11y="font-down" aria-label="Уменьшить текст">A−</button>
+            <output id="a11ySize" for="a11ySizeLabel">100%</output>
+            <button type="button" data-a11y="font-up" aria-label="Увеличить текст">A+</button>
+        </div>
+    </div>
+    <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false">Высокая контрастность</button>
+    <button type="button" class="a11y-opt" data-a11y="grayscale" aria-pressed="false">Оттенки серого</button>
+    <button type="button" class="a11y-opt" data-a11y="underline" aria-pressed="false">Подчеркнуть ссылки</button>
+    <button type="button" class="a11y-opt" data-a11y="readable" aria-pressed="false">Простой шрифт</button>
+    <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false">Остановить анимацию</button>
+    <div class="a11y-note" id="a11yMotionNote" hidden>
+        <p>Ваше устройство просит уменьшить движение, поэтому анимация на сайте отключена.</p>
+        <button type="button" class="a11y-reset" id="a11yMotionOn">Всё равно включить анимацию</button>
+    </div>
+    <button type="button" class="a11y-reset" data-a11y="reset">Сбросить настройки доступности</button>
+</div>
+
+<script src="../a11y.js?v=4" defer></script>
+<script src="../header.js?v=6" defer></script>
+</body>
+</html>
