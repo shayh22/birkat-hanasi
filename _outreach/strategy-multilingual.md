@@ -109,4 +109,4 @@
 - `leads_multilingual.json`: אותו מבנה כמו `leads.json`, ועוד `lang`, `type`, `lang_evidence`, `verification`, `listed` (`site` או `directory:<שם>`), `status: "not sent"`, ולפעמים `hold` או `email_candidates`.
 - `i18n.py`: התבניות בשלוש השפות. בנושא יש את המקבילה ל"פרסומת" (`Advertisement |`, `Publicité |`, `Реклама |`), ובסוף שורת הסרה (`remove`, `STOP`, `удалить`).
 - `python3 build.py` בונה גם את הקבצים בעברית (בלי שינוי) וגם את `emails_multilingual.*`. ליד בלי מייל מאומת או עם `hold` לא מקבל מייל.
-- `send.py` מכיר גם את המזהים החדשים, ושולח אותם בשם `Shay Hirsch | Birkat Hanasi`. השליחה רק אחרי אישור של שי: `python3 send.py fr-capitali`.
+- `send.py` מכיר גם את המזהים החדשים, ושולח אותם בשם `Shay Hirsh | Birkat Hanasi`. השליחה רק אחרי אישור של שי: `python3 send.py fr-capitali`.

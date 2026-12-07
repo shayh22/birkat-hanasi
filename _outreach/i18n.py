@@ -8,7 +8,7 @@ equivalent of "פרסומת" at the start of the subject (section 30A).
 LANGS = {
     "en": {
         "label": "אנגלית",
-        "from_name": "Shay Hirsch | Birkat Hanasi",
+        "from_name": "Shay Hirsh | Birkat Hanasi",
         "subject": "Advertisement | A quick question about {topic}",
         "proof": {
             "קליניקות": "For example, I built ClinicPal: a session calendar and patient files for therapy clinics, with a session summary that writes itself.",
@@ -18,7 +18,7 @@ LANGS = {
         "listed": {"site": "on your business's website", "directory": "in the {dir} directory"},
         "body": """{greet}
 
-My name is Shay Hirsch and I live in Kfar Yona. I build custom software for small and medium-sized businesses, to take away the manual work that comes back every day.
+My name is Shay Hirsh and I live in Kfar Yona. I build custom software for small and medium-sized businesses, to take away the manual work that comes back every day.
 
 {obs}
 
@@ -27,7 +27,7 @@ My name is Shay Hirsch and I live in Kfar Yona. I build custom software for smal
 I don't send a proposal without permission. If this is relevant, just reply "yes" and I'll send you 4–5 short questions about how things work for you today. Based on your answers, I'll build a mock-up of a system made for {fit} that you can open on your phone and try, with no obligation.
 
 Thank you,
-Shay Hirsch
+Shay Hirsh
 Birkat Hanasi (ברכת הנשיא) · custom software for businesses
 +972-53-331-9072 | {site}
 88 Ahavat Adam St., Kfar Yona, Israel
@@ -38,7 +38,7 @@ You're receiving this email because this address is published {listed}. This is 
     },
     "fr": {
         "label": "צרפתית",
-        "from_name": "Shay Hirsch | Birkat Hanasi",
+        "from_name": "Shay Hirsh | Birkat Hanasi",
         "subject": "Publicité | Une petite question sur {topic}",
         "proof": {
             "קליניקות": "Par exemple, j'ai créé ClinicPal : un agenda de séances et des dossiers patients pour les cabinets de soins, avec un compte rendu de séance qui se rédige tout seul.",
@@ -48,7 +48,7 @@ You're receiving this email because this address is published {listed}. This is 
         "listed": {"site": "sur le site de votre entreprise", "directory": "dans l'annuaire {dir}"},
         "body": """{greet}
 
-Je m'appelle Shay Hirsch et j'habite à Kfar Yona. Je développe des logiciels sur mesure pour les petites et moyennes entreprises, pour leur éviter le travail manuel qui revient chaque jour.
+Je m'appelle Shay Hirsh et j'habite à Kfar Yona. Je développe des logiciels sur mesure pour les petites et moyennes entreprises, pour leur éviter le travail manuel qui revient chaque jour.
 
 {obs}
 
@@ -57,7 +57,7 @@ Je m'appelle Shay Hirsch et j'habite à Kfar Yona. Je développe des logiciels s
 Je n'envoie pas de proposition sans votre accord. Si le sujet vous parle, répondez simplement « oui » et je vous enverrai 4 ou 5 questions courtes sur votre façon de travailler aujourd'hui. À partir de vos réponses, je construirai une maquette de système pensée pour {fit}, que vous pourrez ouvrir sur votre téléphone et essayer, sans engagement.
 
 Merci,
-Shay Hirsch
+Shay Hirsh
 Birkat Hanasi (ברכת הנשיא) · logiciels sur mesure pour les entreprises
 +972 53-331-9072 | {site}
 88 rue Ahavat Adam, Kfar Yona, Israël
