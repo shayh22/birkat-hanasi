@@ -70,3 +70,36 @@ page = (HERE / "page_template.html").read_text()
 data = json.dumps([{k: e[k] for k in ("id", "cat", "name", "city", "email", "source", "subject", "body")} for e in emails], ensure_ascii=False)
 (HERE / "outreach.html").write_text(page.replace("/*DATA*/[]", data.replace("</", "<\\/")))
 print(len(emails), "emails built")
+
+# English, French and Russian leads (leads_multilingual.json, templates in i18n.py).
+# Same flow, separate outputs, so the Hebrew files above never change.
+# A lead without a verified email, or with "hold", is listed but gets no email.
+import sys; sys.path.insert(0, str(HERE)); sys.dont_write_bytecode = True
+from i18n import LANGS
+
+def i18n_email(l):
+    t = LANGS[l["lang"]]
+    kind, _, d = l["listed"].partition(":")
+    f = {**l, "site": f"{SENDER['site']}/{l['lang']}/", "listed": t["listed"][kind].format(dir=d),
+         "proof": t["proof"].get(l.get("proof", l["cat"]), t["proof"]["default"])}
+    return {**l, "from_name": t["from_name"], "subject": t["subject"].format(**f), "body": t["body"].format(**f)}
+
+ml = json.loads((HERE / "leads_multilingual.json").read_text())
+ready = [i18n_email(l) for l in ml if l["email"] and not l.get("hold")]
+held = [l for l in ml if not l["email"] or l.get("hold")]
+(HERE / "emails_multilingual.json").write_text(json.dumps(ready, ensure_ascii=False, indent=1))
+with open(HERE / "emails_multilingual.csv", "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.writer(f)
+    w.writerow(["שפה", "קטגוריה", "עסק", "עיר", "מייל", "מקור", "נושא", "גוף"])
+    for e in ready:
+        w.writerow([e["lang"], e["cat"], e["name"], e["city"], e["email"], e["source"], e["subject"], e["body"]])
+data = json.dumps([{"id": e["id"], "cat": LANGS[e["lang"]]["label"], "name": e["name"], "city": e["city"],
+                    "email": e["email"], "source": e["source"], "subject": e["subject"], "body": e["body"]}
+                   for e in ready], ensure_ascii=False)
+(HERE / "outreach_multilingual.html").write_text(
+    page.replace("/*DATA*/[]", data.replace("</", "<\\/"))
+        .replace("<h1>פניות ראשונות לעסקים בשרון</h1>", "<h1>פניות ראשונות באנגלית, בצרפתית וברוסית</h1>")
+        .replace(page[page.index('<div class="note">'):page.index('</div>', page.index('<div class="note">')) + 6],
+                 '<div class="note"><strong>אף מייל מהרשימה הזו עוד לא נשלח.</strong> כל אחד מחכה לאישור של שי. השולח מופיע כ-Shay Hirsch | Birkat Hanasi, והקישור מוביל לגרסת האתר בשפת המייל.</div>')
+        .replace('class="body"', 'class="body" dir="auto"').replace("<dd>${esc(d.subject)}", '<dd dir="auto">${esc(d.subject)}'))
+print(len(ready), "multilingual emails built;", len(held), "held:", ", ".join(l["id"] for l in held))
