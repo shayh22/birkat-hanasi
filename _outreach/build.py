@@ -100,6 +100,6 @@ data = json.dumps([{"id": e["id"], "cat": LANGS[e["lang"]]["label"], "name": e["
     page.replace("/*DATA*/[]", data.replace("</", "<\\/"))
         .replace("<h1>פניות ראשונות לעסקים בשרון</h1>", "<h1>פניות ראשונות באנגלית, בצרפתית וברוסית</h1>")
         .replace(page[page.index('<div class="note">'):page.index('</div>', page.index('<div class="note">')) + 6],
-                 '<div class="note"><strong>אף מייל מהרשימה הזו עוד לא נשלח.</strong> כל אחד מחכה לאישור של שי. השולח מופיע כ-Shay Hirsch | Birkat Hanasi, והקישור מוביל לגרסת האתר בשפת המייל.</div>')
+                 '<div class="note"><strong>אף מייל מהרשימה הזו עוד לא נשלח.</strong> כל אחד מחכה לאישור של שי. השולח מופיע כ-Shay Hirsh | Birkat Hanasi, והקישור מוביל לגרסת האתר בשפת המייל.</div>')
         .replace('class="body"', 'class="body" dir="auto"').replace("<dd>${esc(d.subject)}", '<dd dir="auto">${esc(d.subject)}'))
 print(len(ready), "multilingual emails built;", len(held), "held:", ", ".join(l["id"] for l in held))

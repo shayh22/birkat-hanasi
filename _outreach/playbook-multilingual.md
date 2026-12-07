@@ -21,7 +21,7 @@
 > À partir de vos réponses, je prépare la maquette et je vous envoie le lien. Si un point n'est pas clair pour moi, je vous poserai une seule question de plus, pas davantage.
 >
 > Bien cordialement,
-> Shay Hirsch
+> Shay Hirsh
 > Birkat Hanasi · logiciels sur mesure · +972 53-331-9072 · birkat-hanasi.co.il/fr/
 >
 > Pour ne plus recevoir de messages, répondez « STOP ».
@@ -60,7 +60,7 @@
 >
 > Qu'est-ce que vous changeriez ? Une phrase en réponse à ce message suffit, et je mets la maquette à jour. Si vous préférez la parcourir ensemble, un court appel est aussi possible.
 >
-> Shay Hirsch
+> Shay Hirsh
 > Birkat Hanasi · +972 53-331-9072 · birkat-hanasi.co.il/fr/
 >
 > Pour ne plus recevoir de messages, répondez « STOP ».
@@ -80,7 +80,7 @@
 > Once I have your answers, I'll put the mock-up together and send you a link. If anything is unclear, I'll ask one follow-up question at most.
 >
 > Best regards,
-> Shay Hirsch
+> Shay Hirsh
 > Birkat Hanasi · custom software for businesses · +972-53-331-9072 · birkat-hanasi.co.il/en/
 >
 > To be removed from my list, reply "remove".
@@ -119,7 +119,7 @@
 >
 > What would you change? Just reply here with a sentence and I'll update the mock-up. If you'd rather go through it together, a short call works too.
 >
-> Shay Hirsch
+> Shay Hirsh
 > Birkat Hanasi · +972-53-331-9072 · birkat-hanasi.co.il/en/
 >
 > To be removed from my list, reply "remove".
