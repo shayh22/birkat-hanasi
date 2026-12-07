@@ -6,10 +6,18 @@
     <title>הצהרת נגישות — ברכת הנשיא</title>
     <meta name="description" content="הצהרת הנגישות של אתר ברכת הנשיא: רמת הנגישות באתר, ההתאמות שבוצעו, מגבלות ידועות ודרכי פנייה לרכז הנגישות.">
     <link rel="canonical" href="https://birkat-hanasi.co.il/accessibility.html">
+    <link rel="alternate" hreflang="he" href="https://birkat-hanasi.co.il/accessibility.html">
+    <link rel="alternate" hreflang="en" href="https://birkat-hanasi.co.il/en/accessibility.html">
+    <link rel="alternate" hreflang="fr" href="https://birkat-hanasi.co.il/fr/accessibility.html">
+    <link rel="alternate" hreflang="ru" href="https://birkat-hanasi.co.il/ru/accessibility.html">
+    <link rel="alternate" hreflang="x-default" href="https://birkat-hanasi.co.il/accessibility.html">
     <meta name="robots" content="index, follow">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="he_IL">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:site_name" content="ברכת הנשיא">
     <meta property="og:title" content="הצהרת נגישות — ברכת הנשיא">
     <meta property="og:description" content="רמת הנגישות באתר, ההתאמות שבוצעו ודרכי פנייה לרכז הנגישות.">
@@ -29,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=7">
 
     <script>
         (function () {
@@ -65,6 +73,17 @@
                 <span class="brand-tag">בית תוכנה · AI לעסקים</span>
             </span>
         </a>
+        <div class="header-actions">
+            <details class="lang-switch">
+                <summary title="שפה · Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"></circle><path d="M2.8 12h18.4M12 2.8c2.5 2.6 3.8 5.6 3.8 9.2s-1.3 6.6-3.8 9.2c-2.5-2.6-3.8-5.6-3.8-9.2S9.5 5.4 12 2.8z"></path></svg><span class="sr-only">שפה / Language: </span><span class="lang-current">עב</span></summary>
+                <ul class="lang-menu">
+                    <li><a href="accessibility.html" hreflang="he" lang="he" aria-current="true">עברית</a></li>
+                    <li><a href="en/accessibility.html" hreflang="en" lang="en">English</a></li>
+                    <li><a href="fr/accessibility.html" hreflang="fr" lang="fr">Français</a></li>
+                    <li><a href="ru/accessibility.html" hreflang="ru" lang="ru">Русский</a></li>
+                </ul>
+            </details>
+        </div>
         <nav class="site-nav" aria-label="ניווט ראשי">
             <a class="nav-link" href="index.html#work">עבודות</a>
             <a class="nav-link" href="index.html#services">מה אנחנו בונים</a>
@@ -126,6 +145,9 @@
         <nav aria-label="ניווט תחתון">
             <a href="index.html">עמוד הבית</a>
             <a href="index.html#contact">יצירת קשר</a>
+            <a href="en/accessibility.html" hreflang="en" lang="en">English</a>
+            <a href="fr/accessibility.html" hreflang="fr" lang="fr">Français</a>
+            <a href="ru/accessibility.html" hreflang="ru" lang="ru">Русский</a>
             <span class="year">© 2026</span>
         </nav>
     </div>
@@ -161,6 +183,6 @@
 </div>
 
 <script src="a11y.js?v=4" defer></script>
-<script src="header.js?v=4" defer></script>
+<script src="header.js?v=6" defer></script>
 </body>
 </html>

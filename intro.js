@@ -20,8 +20,11 @@
     var bg = document.createElement('div');
     bg.className = 'intro-bg';
 
+    /* resolved against this script, so the translated pages one folder
+       down (/en/, /fr/, /ru/) find the same file */
+    var here = document.currentScript && document.currentScript.src;
     var img = document.createElement('img');
-    img.src = 'logo.webp';
+    img.src = here ? new URL('logo.webp', here).href : 'logo.webp';
     img.alt = '';
     img.decoding = 'sync';
 
