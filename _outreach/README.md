@@ -19,6 +19,7 @@
 | `responses.jsonl` | השלב של כל עסק שהשיב (רשימת הסטטוסים ב-`playbook.md`). מי שביקש הסרה לא מקבל עוד מייל |
 | `sent.jsonl` | יומן השליחה. כל מייל שנשלח נרשם כאן, ו-`send.py` מדלג על מזהה שכבר מופיע בו |
 | `leads_multilingual.json`, `i18n.py` | לידים ותבניות באנגלית, בצרפתית וברוסית. `build.py` מפיק מהם `emails_multilingual.json`, `.csv` ו-`outreach_multilingual.html`. התוכנית ב-[`strategy-multilingual.md`](strategy-multilingual.md) |
+| `playbook-multilingual.md` | השאלונים ומייל ההדמיה בצרפתית, באנגלית וברוסית, להמשך ההתכתבות עם מי שהשיב |
 
 ```
 python3 build.py                 # אחרי כל שינוי בלידים או בנוסח
