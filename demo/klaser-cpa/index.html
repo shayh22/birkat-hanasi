@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klaser для бухгалтерии · демо</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Klaser for an accounting office: office dashboard + the client's own link. Demo data only. */
+:root{
+  --bg:#eef4f3; --card:#ffffff; --ink:#15302b; --muted:#5a6f6a; --line:#d6e3e0;
+  --teal:#0f6f63; --teal-soft:#dff1ed; --amber:#b86a00; --amber-soft:#fff1da;
+  --red:#b3261e; --red-soft:#fde7e5; --green:#1f7a3d; --green-soft:#e2f4e7;
+  --he:"Assistant",system-ui,sans-serif; --ui:"Rubik",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+.demo-bar{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;font-size:.82rem;text-align:center;padding:6px 12px calc(6px);padding-top:calc(6px + env(safe-area-inset-top,0px))}
+.demo-bar a{color:#9fe3d6}
+.wrap{max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{font-size:1.9rem}
+.brand h1{margin:0;font-size:1.35rem}
+.brand p{margin:0;color:var(--muted);font-size:.9rem}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.tabs button{border:0;background:transparent;padding:8px 14px;border-radius:999px;color:var(--muted);font-weight:500}
+.tabs button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.he{font-family:var(--he);direction:rtl;unicode-bidi:isolate}
+.tr{color:var(--muted);font-size:.85em;font-style:italic}
+
+/* office */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:1.6rem;line-height:1.2}
+.stat span{color:var(--muted);font-size:.85rem}
+.stat.red b{color:var(--red)} .stat.amber b{color:var(--amber)} .stat.green b{color:var(--green)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;color:var(--ink);font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{flex:1 1 200px;min-width:0;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;background:var(--card)}
+.clients{display:grid;gap:10px}
+.client{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;text-align:left;width:100%;color:inherit}
+.client:hover{border-color:var(--teal)}
+.client .name{font-weight:700}
+.client .meta{color:var(--muted);font-size:.85rem}
+.bar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.pill{font-size:.78rem;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.pill.red{background:var(--red-soft);color:var(--red)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.green{background:var(--green-soft);color:var(--green)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,30,26,.45);z-index:30}
+.drawer{position:fixed;z-index:31;inset:auto 0 0 0;max-height:88vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:16px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+@media(min-width:760px){.drawer{inset:0 0 0 auto;width:460px;max-height:none;border-radius:0}}
+.drawer h2{margin:0 0 2px;font-size:1.25rem}
+.close{float:right;border:0;background:var(--bg);border-radius:99px;width:34px;height:34px;font-size:1.1rem}
+.docs{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.doc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:start}
+.doc .ico{font-size:1.2rem;line-height:1.4}
+.doc .t{font-weight:500}
+.doc.ok{background:var(--green-soft);border-color:#bfe3c8}
+.doc .thumb{grid-column:2/-1;display:flex;gap:6px;flex-wrap:wrap}
+.doc .thumb img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.ghost{background:var(--teal-soft);color:var(--teal)}
+.btn.wa{background:#25d366;color:#05271a}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.preview{background:#e7f8ee;border:1px solid #b9e8c9;border-radius:12px;padding:10px 12px;white-space:pre-wrap;font-size:.92rem;margin-top:10px}
+.log{margin-top:12px;font-size:.88rem;color:var(--muted)}
+.log li{margin:3px 0}
+
+/* client view */
+.phone{max-width:430px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px 16px;box-shadow:0 18px 40px -24px rgba(10,40,35,.5)}
+.phone h2{margin:0;font-size:1.2rem}
+.phone .sub{color:var(--muted);font-size:.9rem;margin:2px 0 10px}
+.progress{display:flex;align-items:center;gap:10px;margin:10px 0}
+.progress .bar{flex:1}
+.cdoc{border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.cdoc.ok{background:var(--green-soft);border-color:#bfe3c8}
+.cdoc .t{font-weight:700}
+.cdoc .why{color:var(--muted);font-size:.86rem;margin:4px 0 8px}
+.cdoc label.btn{display:inline-block}
+.cdoc input{display:none}
+.note{font-size:.82rem;color:var(--muted);margin-top:12px}
+.howto{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:.92rem}
+.howto b{color:var(--teal)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+footer a{color:var(--teal)}
+:focus-visible{outline:3px solid #5fb3a6;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="demo-bar">Демо-версия · данные вымышленные · сделано <a href="https://birkat-hanasi.co.il/ru/" target="_blank" rel="noopener">Birkat Hanasi</a></div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="logo">🗂️</span><div><h1>Klaser для бухгалтерии</h1><p>Документы клиентов к годовому отчёту, без погони по WhatsApp</p></div></div>
+    <div class="tabs" role="group" aria-label="Вид">
+      <button id="tabOffice" aria-pressed="true">Офис</button>
+      <button id="tabClient" aria-pressed="false">Что видит клиент</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <footer>Шай Хирш · Birkat Hanasi · +972-53-331-9072 · <a href="https://birkat-hanasi.co.il/ru/" target="_blank" rel="noopener">birkat-hanasi.co.il/ru</a></footer>
+</div>
+<div id="layer"></div>
+
+<script>
+// ---- reference data: documents for the annual report, with Hebrew names ----
+const DOCS = {
+  id:    {ru:'Теудат зеут с приложением', he:'ת״ז + ספח', tr:'теудат зеут ве-сефах', why:'Нужна один раз, для данных о семье и детях.'},
+  f106:  {ru:'Форма 106 от работодателя', he:'טופס 106', tr:'тофес меа ве-шеш', why:'Годовая справка о зарплате и удержанном налоге. Работодатель выдаёт до конца марта.'},
+  f867:  {ru:'Форма 867 из банка', he:'טופס 867', tr:'тофес шмоне меот шишим ве-шева', why:'Доходы и налог по вкладам и ценным бумагам. Есть в личном кабинете банка.'},
+  pens:  {ru:'Справка о взносах в пенсию / страховку жизни', he:'אישור שנתי על הפקדות', tr:'ишур шнати аль афкадот', why:'Даёт налоговую льготу. Приходит от пенсионного фонда или страховой.'},
+  don:   {ru:'Квитанции о пожертвованиях', he:'קבלות על תרומות (סעיף 46)', tr:'кабалот аль трумот, сеиф арбаим ве-шеш', why:'Возврат 35% налога с пожертвований.'},
+  rent:  {ru:'Договор аренды и выплаты', he:'חוזה שכירות', tr:'хозэ схирут', why:'Если сдаёте квартиру.'},
+  inv:   {ru:'Счета расходов бизнеса', he:'חשבוניות הוצאות', tr:'хешбониёт ецаот', why:'Для самозанятых: все расходы за год.'},
+  bank:  {ru:'Выписки по бизнес-счёту', he:'דפי בנק', tr:'дапей банк', why:'Для самозанятых и компаний.'},
+  vat:   {ru:'Отчёты по НДС', he:'דוחות מע״מ', tr:'дохот маам', why:'Для самозанятых и компаний.'},
+  kids:  {ru:'Справка о ребёнке с особыми потребностями', he:'אישור ועדה רפואית', tr:'ишур ваада рефуит', why:'Дополнительные налоговые пункты.'},
+};
+const TYPES = {
+  salary:{ru:'Наёмный работник', he:'שכיר', docs:['id','f106','f867','pens','don']},
+  self:{ru:'Самозанятый', he:'עצמאי', docs:['id','inv','bank','vat','f867','pens']},
+  landlord:{ru:'Наёмный + сдаёт квартиру', he:'שכיר + שכירות', docs:['id','f106','rent','f867','pens']},
+};
+const today = new Date('2026-12-08');
+const C = [
+  {id:1,name:'Ирина Левина',city:'Нетания',type:'salary',got:['id','f106','f867','pens','don'],due:'2027-01-15',log:['3 дек — все документы получены']},
+  {id:2,name:'Михаил Кац',city:'Хадера',type:'self',got:['id','inv','bank'],due:'2026-12-31',log:['28 ноя — запрос отправлен','4 дек — напоминание']},
+  {id:3,name:'Ольга и Дмитрий Шапиро',city:'Нетания',type:'landlord',got:['id','f106'],due:'2026-12-20',log:['20 ноя — запрос отправлен']},
+  {id:4,name:'Анна Бергер',city:'Кфар-Сава',type:'salary',got:['id','f106','pens'],due:'2027-01-10',log:['1 дек — запрос отправлен']},
+  {id:5,name:'Сергей Фельдман',city:'Петах-Тиква',type:'self',got:['id','inv','bank','vat','f867','pens'],due:'2026-12-31',log:['6 дек — все документы получены']},
+  {id:6,name:'Евгения Ройтман',city:'Хадера',type:'salary',got:['id'],due:'2026-12-05',log:['15 ноя — запрос отправлен','25 ноя — напоминание']},
+  {id:7,name:'Борис Альтман',city:'Нетания',type:'landlord',got:['id','f106','rent','f867'],due:'2027-01-20',log:['2 дек — запрос отправлен']},
+  {id:8,name:'Татьяна Гринберг',city:'Ришон-ле-Цион',type:'self',got:[],due:'2027-01-31',log:['7 дек — клиент добавлен']},
+];
+const need = c => TYPES[c.type].docs;
+const missing = c => need(c).filter(d => !c.got.includes(d));
+const days = c => Math.round((new Date(c.due) - today) / 864e5);
+function state(c){
+  if (!missing(c).length) return {k:'green', t:'Готово к подаче'};
+  if (days(c) < 0) return {k:'red', t:'Просрочено на ' + (-days(c)) + ' дн.'};
+  if (days(c) <= 14) return {k:'amber', t:'Срок через ' + days(c) + ' дн.'};
+  return {k:'amber', t:'Не хватает ' + missing(c).length};
+}
+const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const app = document.getElementById('app'), layer = document.getElementById('layer');
+let filter = 'all', q = '', clientId = 3;
+const thumbs = {}; // client view uploads, in memory only
+
+function docLine(k, ok, extra=''){
+  const d = DOCS[k];
+  return `<li class="doc ${ok?'ok':''}"><span class="ico">${ok?'✅':'⏳'}</span>
+    <div><div class="t">${esc(d.ru)}</div><div><span class="he">${d.he}</span> · <span class="tr">${d.tr}</span></div></div>
+    <span class="pill ${ok?'green':'amber'}">${ok?'есть':'ждём'}</span>${extra}</li>`;
+}
+
+function office(){
+  const all = C.length, ready = C.filter(c=>!missing(c).length).length,
+        late = C.filter(c=>missing(c).length && days(c)<0).length, wait = all - ready;
+  const list = C.filter(c => (filter==='all' || (filter==='wait' && missing(c).length) || (filter==='late' && missing(c).length && days(c)<0) || (filter==='ready' && !missing(c).length))
+                        && (!q || c.name.toLowerCase().includes(q)));
+  app.innerHTML = `
+    <div class="howto">Каждый клиент получает <b>свою ссылку</b> в WhatsApp. Он видит список документов на русском, рядом название на иврите, и фотографирует их с телефона. Офис видит, у кого чего не хватает, и отправляет напоминание одной кнопкой.</div>
+    <div class="stats">
+      <div class="stat"><b>${all}</b><span>клиентов в сезоне</span></div>
+      <div class="stat amber"><b>${wait}</b><span>ждём документы</span></div>
+      <div class="stat red"><b>${late}</b><span>просрочено</span></div>
+      <div class="stat green"><b>${ready}</b><span>готово к подаче</span></div>
+    </div>
+    <div class="filters">
+      ${[['all','Все'],['wait','Ждём документы'],['late','Просрочено'],['ready','Готово']].map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join('')}
+      <input class="search" id="q" type="search" placeholder="Поиск клиента" value="${esc(q)}" aria-label="Поиск клиента">
+    </div>
+    <div class="clients">${list.map(c=>{ const s=state(c), n=need(c).length, g=n-missing(c).length;
+      return `<button class="client" data-id="${c.id}">
+        <div><div class="name">${esc(c.name)}</div><div class="meta">${TYPES[c.type].ru} · <span class="he">${TYPES[c.type].he}</span> · ${esc(c.city)} · ${g} из ${n}</div></div>
+        <span class="pill ${s.k}">${s.t}</span>
+        <div class="bar"><i style="width:${Math.round(g/n*100)}%"></i></div></button>`; }).join('') || '<p class="meta">Никого не найдено.</p>'}
+    </div>`;
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f; office();});
+  const qi = document.getElementById('q'); qi.oninput = () => { q = qi.value.trim().toLowerCase(); office(); document.getElementById('q').focus(); };
+  app.querySelectorAll('.client').forEach(b=>b.onclick=()=>openClient(+b.dataset.id));
+}
+
+function waText(c){
+  const m = missing(c).map(k=>'• '+DOCS[k].ru+' ('+DOCS[k].he+')').join('\n');
+  return `Здравствуйте, ${c.name.split(' ')[0]}! Для годового отчёта нам ещё нужно:\n${m}\n\nСфотографируйте их по ссылке, это займёт пару минут:\nklaser.app/c/${1000+c.id}`;
+}
+function openClient(id){
+  const c = C.find(x=>x.id===id), s = state(c);
+  layer.innerHTML = `<div class="scrim" id="scrim"></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <button class="close" id="x" aria-label="Закрыть">✕</button>
+    <h2 id="dt">${esc(c.name)}</h2>
+    <div class="meta">${TYPES[c.type].ru} · <span class="he">${TYPES[c.type].he}</span> · ${esc(c.city)}</div>
+    <p><span class="pill ${s.k}">${s.t}</span> <span class="meta">срок: ${c.due.split('-').reverse().join('.')}</span></p>
+    <ul class="docs">${need(c).map(k=>docLine(k, c.got.includes(k))).join('')}</ul>
+    <div class="actions">
+      ${missing(c).length?`<button class="btn wa" id="remind">Напомнить в WhatsApp</button>`:`<button class="btn primary" id="done">Отметить: отчёт подан</button>`}
+      <button class="btn ghost" id="asClient">Открыть как клиент</button>
+    </div>
+    <div id="out"></div>
+    <ul class="log">${c.log.map(l=>'<li>'+esc(l)+'</li>').join('')}</ul>
+  </aside>`;
+  const close = () => { layer.innerHTML=''; office(); };
+  document.getElementById('x').onclick = close; document.getElementById('scrim').onclick = close;
+  const r = document.getElementById('remind');
+  if (r) r.onclick = () => { document.getElementById('out').innerHTML = `<div class="preview">${esc(waText(c))}</div><p class="note">В демо сообщение не отправляется. В рабочей версии оно уходит клиенту, и в журнале появляется запись.</p>`; c.log.push('8 дек — напоминание отправлено'); };
+  const d = document.getElementById('done');
+  if (d) d.onclick = () => { d.textContent='Отчёт подан ✓'; d.disabled=true; };
+  document.getElementById('asClient').onclick = () => { clientId = c.id; layer.innerHTML=''; show('client'); };
+}
+
+function clientView(){
+  const c = C.find(x=>x.id===clientId), n = need(c).length, g = n - missing(c).length;
+  app.innerHTML = `
+    <div class="howto">Так выглядит ссылка, которую получает клиент <b>${esc(c.name)}</b>. Попробуйте нажать «Сфотографировать»: в демо фото остаётся только на этом устройстве.</div>
+    <div class="phone">
+      <h2>Документы к годовому отчёту за 2025 год</h2>
+      <div class="sub">Ваша бухгалтерия · срок ${c.due.split('-').reverse().join('.')}</div>
+      <div class="progress"><div class="bar"><i style="width:${Math.round(g/n*100)}%"></i></div><b>${g} из ${n}</b></div>
+      ${need(c).map(k=>{ const d=DOCS[k], ok=c.got.includes(k);
+        return `<div class="cdoc ${ok?'ok':''}">
+          <div class="t">${ok?'✅ ':''}${esc(d.ru)}</div>
+          <div><span class="he">${d.he}</span> · <span class="tr">${d.tr}</span></div>
+          <div class="why">${esc(d.why)}</div>
+          ${(thumbs[k]||[]).map(u=>`<img src="${u}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;margin-inline-end:6px">`).join('')}
+          ${ok?'':`<label class="btn primary" for="f_${k}">📷 Сфотографировать</label><input id="f_${k}" type="file" accept="image/*,application/pdf" capture="environment" data-k="${k}">`}
+        </div>`; }).join('')}
+      <p class="note">Название на иврите можно показать в банке или у работодателя: так проще попросить нужную справку.</p>
+    </div>`;
+  app.querySelectorAll('input[type=file]').forEach(inp => inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return;
+    const k = inp.dataset.k; (thumbs[k] = thumbs[k] || []).push(f.type.startsWith('image/') ? URL.createObjectURL(f) : 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#dff1ed"/><text x="32" y="38" font-size="14" text-anchor="middle" fill="#0f6f63">PDF</text></svg>'));
+    if (!c.got.includes(k)) c.got.push(k);
+    c.log.push('8 дек — клиент загрузил: ' + DOCS[k].ru);
+    clientView();
+  });
+}
+
+function show(v){
+  document.getElementById('tabOffice').setAttribute('aria-pressed', v==='office');
+  document.getElementById('tabClient').setAttribute('aria-pressed', v==='client');
+  v==='office' ? office() : clientView();
+  window.scrollTo({top:0});
+}
+document.getElementById('tabOffice').onclick = () => show('office');
+document.getElementById('tabClient').onclick = () => show('client');
+document.addEventListener('keydown', e => { if (e.key==='Escape' && layer.innerHTML) { layer.innerHTML=''; office(); } });
+show(location.hash==='#client' ? 'client' : 'office');
+</script>
+</body>
+</html>
