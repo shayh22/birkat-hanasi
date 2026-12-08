@@ -30,7 +30,7 @@ Thank you,
 Shay Hirsh
 Birkat Hanasi (ברכת הנשיא) · custom software for businesses
 +972-53-331-9072 | {site}
-88 Ahavat Adam St., Kfar Yona, Israel
+Kfar Yona, Israel
 
 ---
 You're receiving this email because this address is published {listed}. This is a one-time message: if you don't reply, I won't write again. To be removed, reply "remove".
@@ -60,7 +60,7 @@ Merci,
 Shay Hirsh
 Birkat Hanasi (ברכת הנשיא) · logiciels sur mesure pour les entreprises
 +972 53-331-9072 | {site}
-88 rue Ahavat Adam, Kfar Yona, Israël
+Kfar Yona, Israël
 
 ---
 Vous recevez ce message car cette adresse est publiée {listed}. C'est un envoi unique : sans réponse de votre part, je ne vous écrirai plus. Pour ne plus rien recevoir, répondez « STOP ».
@@ -90,7 +90,7 @@ Vous recevez ce message car cette adresse est publiée {listed}. C'est un envoi 
 Шай Хирш
 Birkat Hanasi (ברכת הנשיא) · программы под заказ для бизнеса
 +972-53-331-9072 | {site}
-ул. Ахават Адам, 88, Кфар-Йона, Израиль
+Кфар-Йона, Израиль
 
 ---
 Вы получили это письмо, потому что этот адрес опубликован {listed}. Письмо разовое: если вы не ответите, я больше не напишу. Чтобы больше не получать писем, ответьте «удалить».

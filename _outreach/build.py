@@ -11,7 +11,7 @@ SENDER = {
     "business": "ברכת הנשיא · בית תוכנה לעסקים",
     "phone": "053-331-9072",
     "site": "birkat-hanasi.co.il",
-    "address": "אהבת אדם 88, כפר יונה",
+    "address": "כפר יונה",
 }
 
 PROOF = {
